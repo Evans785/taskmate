@@ -1,0 +1,237 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.3/font/bootstrap-icons.css");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Thèmes */
+.light {
+  background-color: #ffffff;
+  transition: all 500ms;
+}
+.medium {
+  background-color: #efefef;
+  transition: all 500ms;
+}
+.dark {
+  background-color: #15202b;
+  transition: all 500ms;
+}
+.gradientOne {
+  background: linear-gradient(90deg, hsla(191, 75%, 60%, 1) 0%, hsla(248, 87%, 36%, 1) 100%);
+}
+.gradientTwo {
+  transition: all 500ms;
+  background: linear-gradient(235deg, #ffffff 0%, #000f25 100%),
+    linear-gradient(180deg, #6100ff 0%, #000000 100%),
+    linear-gradient(235deg, #ffa3ac 0%, #ffa3ac 40%, #00043c calc(40% + 1px), #00043c 60%, #005d6c calc(60% + 1px), #005d6c 70%, #00c9b1 calc(70% + 1px), #00c9b1 100%),
+    linear-gradient(125deg, #ffa3ac 0%, #ffa3ac 40%, #00043c calc(40% + 1px), #00043c 60%, #005d6c calc(60% + 1px), #005d6c 70%, #00c9b1 calc(70% + 1px), #00c9b1 100%);
+  background-blend-mode: soft-light, screen, darken, normal;
+}
+.gradientThree {
+  transition: all 500ms;
+  background: linear-gradient(125deg, #ffffff 0%, #000000 100%),
+    linear-gradient(200deg, #ffd9e8 0%, #ffd9e8 50%, #de95ba calc(50% + 1px), #de95ba 60%, #7f4a88 calc(60% + 1px), #7f4a88 75%, #4a266a calc(75% + 1px), #4a266a 100%),
+    linear-gradient(113deg, #ffd9e8 0%, #ffd9e8 40%, #de95ba calc(40% + 1px), #de95ba 50%, #7f4a88 calc(50% + 1px), #7f4a88 70%, #4a266a calc(70% + 1px), #4a266a 100%);
+  background-blend-mode: overlay, overlay, normal;
+}
+
+.App {
+  min-height: 100vh;
+  padding: 10px;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  width: 70%;
+  margin: 0 auto;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #dfdfdf;
+  padding: 10px;
+  border-radius: 5px;
+  flex-wrap: wrap; /* important pour mobile */
+}
+header a {
+  text-decoration: none;
+  color: #525252;
+  font-size: 22px;
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+header div {
+  display: flex;
+  gap: 7px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+header button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #dfdfdf;
+  cursor: pointer;
+}
+.active {
+  width: 30px;
+  height: 30px;
+}
+
+/* Formulaire */
+.addTask {
+  width: 30%;
+  margin: 60px auto 20px;
+  background: white;
+  border: 1.5px solid #dfdfdf;
+  border-radius: 5px;
+  padding: 15px 10px;
+}
+.addTask form {
+  display: flex;
+  gap: 7px;
+}
+.addTask form input:first-child {
+  flex: 1;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #dfdfdf;
+  font-size: 18px;
+}
+.addTask form input:last-child {
+  background: #03ba5c;
+  color: #fff;
+  border: none;
+  padding: 5px 25px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Liste */
+.showTask {
+  width: 70%;
+  margin: 0 auto;
+  background: #fff;
+  border: 1.5px solid #dfdfdf;
+  border-radius: 5px;
+  padding: 20px;
+}
+.showTask > div {
+  display: flex;
+  justify-content: space-between;
+}
+.showTask > div p span:first-child {
+  font-weight: 600;
+  font-size: 18px;
+}
+.showTask > div p span:last-child {
+  background: #dfdfdf;
+  border-radius: 50%;
+  padding: 3px 9px;
+  margin-left: 5px;
+}
+.showTask > div button {
+  background: #0f6af3;
+  color: #fff;
+  border: none;
+  padding: 5px 15px;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.showTask ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 25px;
+}
+.showTask ul li {
+  list-style: none;
+  background: #fff;
+  border: 1.5px solid #dfdfdf;
+  padding: 15px 10px;
+  border-left: 5px solid #1365dfaf;
+  border-radius: 5px;
+}
+.showTask ul li > div {
+  display: flex;
+  justify-content: space-between;
+}
+.showTask ul li > p {
+  color: #737373;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.bi-pencil-square {
+  color: #0f6af3;
+}
+.bi-trash {
+  color: #d82148;
+  margin-left: 5px;
+}
+.bi {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 1024px) {
+  header {
+    width: 90%;
+  }
+  .addTask {
+    width: 50%;
+  }
+  .showTask {
+    width: 90%;
+  }
+  .showTask ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+    width: 95%;
+  }
+  header a {
+    font-size: 20px;
+  }
+  .addTask {
+    width: 80%;
+  }
+  .showTask {
+    width: 95%;
+  }
+  .showTask ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  header a {
+    font-size: 18px;
+  }
+  .addTask form input:first-child {
+    font-size: 16px;
+  }
+  .addTask form input:last-child {
+    font-size: 16px;
+    padding: 5px 15px;
+  }
+  .showTask > div p span:first-child {
+    font-size: 16px;
+  }
+}
