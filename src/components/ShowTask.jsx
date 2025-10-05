@@ -33,6 +33,19 @@ const ShowTask = ({
     );
   };
 
+  const getPriorityStyle = (priority) => {
+    switch (priority) {
+      case "Élevée":
+        return { color: "#ff4d4d", label: "Important" };
+      case "Moyenne":
+        return { color: "#ffa500", label: "Normal" };
+      case "Faible":
+        return { color: "#2ecc71", label: "Optionnel" };
+      default:
+        return { color: "#ccc", label: "Aucune" };
+    }
+  };
+
   return (
     <section className="showTask">
       <div
@@ -45,7 +58,7 @@ const ShowTask = ({
         }}
       >
         <p>
-          <span>Todo</span> <span>{taskList.length}</span>
+          <span>Tâches</span> <span>{taskList.length}</span>
         </p>
         <button
           onClick={handleClearAll}
@@ -68,7 +81,6 @@ const ShowTask = ({
           {taskList.length > 0 ? (
             taskList
               .sort((a, b) => {
-                // Tri: Haute > Moyenne > Basse
                 const order = { Important: 1, Normal: 2, Optionnel: 3 };
                 return order[a.priority] - order[b.priority];
               })
@@ -84,37 +96,45 @@ const ShowTask = ({
                     boxShadow: "0px 4px 15px rgba(0,0,0,0.1)",
                   }}
                   style={{
-                    marginBottom: "10px",
-                    padding: "12px",
-                    borderRadius: "8px",
-                    background: "#f9f9f9",
-                    borderLeft: `6px solid ${priorityColor[item.priority]}`,
+                    marginBottom: "12px",
+                    borderRadius: "10px",
+                    background: "#fff",
                     display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
+                    overflow: "hidden",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
                   }}
                 >
-                  <div style={{ display: "flex", flexDirection: "column" }}>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "10px",
-                        marginBottom: "5px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          background: `${priorityColor[item.priority]}33`,
-                          color: priorityColor[item.priority],
-                          padding: "2px 8px",
-                          borderRadius: "12px",
-                          fontWeight: 600,
-                          fontSize: "12px",
-                        }}
-                      >
-                        {item.priority}
-                      </span>
+                  {/* Bande verticale de priorité */}
+                  <div
+                    style={{
+                      background: priorityColor[item.priority],
+                      color: "white",
+                      writingMode: "vertical-rl",
+                      textOrientation: "mixed",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                      fontSize: "12px",
+                      padding: "10px 5px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      letterSpacing: "1px",
+                    }}
+                  >
+                    {item.priority}
+                  </div>
+
+                  {/* Contenu principal */}
+                  <div
+                    style={{
+                      flex: 1,
+                      padding: "12px 15px",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
+                  >
+                    <div>
                       <p
                         onClick={() => toggleComplete(item.id)}
                         style={{
@@ -123,24 +143,36 @@ const ShowTask = ({
                             : "none",
                           cursor: "pointer",
                           fontWeight: 500,
+                          fontSize: "15px",
+                          marginBottom: "4px",
                         }}
                       >
                         {item.name}
                       </p>
+                      <small style={{ color: "#888", fontSize: "12px" }}>
+                        {item.date}
+                      </small>
                     </div>
-                    <small style={{ color: "#888" }}>{item.date}</small>
-                  </div>
-                  <div style={{ display: "flex", gap: "10px" }}>
-                    <i
-                      className="bi bi-pencil-square"
-                      style={{ cursor: "pointer", color: "#0f6af3" }}
-                      onClick={() => modifyTask(item.id)}
-                    ></i>
-                    <i
-                      className="bi bi-trash"
-                      style={{ cursor: "pointer", color: "#d82148" }}
-                      onClick={() => handleDelete(item)}
-                    ></i>
+                    <div style={{ display: "flex", gap: "10px" }}>
+                      <i
+                        className="bi bi-pencil-square"
+                        style={{
+                          cursor: "pointer",
+                          color: "#0f6af3",
+                          fontSize: "18px",
+                        }}
+                        onClick={() => modifyTask(item.id)}
+                      ></i>
+                      <i
+                        className="bi bi-trash"
+                        style={{
+                          cursor: "pointer",
+                          color: "#d82148",
+                          fontSize: "18px",
+                        }}
+                        onClick={() => handleDelete(item)}
+                      ></i>
+                    </div>
                   </div>
                 </motion.li>
               ))

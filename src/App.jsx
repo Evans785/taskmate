@@ -30,7 +30,6 @@ function App() {
     }, 3000);
   }
 
-  // Ajouter / Modifier
   function sendTask(event) {
     event.preventDefault();
     if (!task) return;
@@ -67,7 +66,6 @@ function App() {
     setPriority("Medium");
   }
 
-  // Supprimer avec toast “Annuler”
   function deleteTask(id) {
     const taskToDelete = taskList.find((t) => t.id === id);
     setTaskList((prev) => prev.filter((t) => t.id !== id));
@@ -88,7 +86,6 @@ function App() {
     showToast("Task status updated!");
   }
 
-  // Modifier tâche
   function modifyTask(id) {
     const selected = taskList.find((item) => item.id === id);
     setModifyId(id);

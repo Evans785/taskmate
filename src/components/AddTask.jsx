@@ -60,6 +60,7 @@ const AddTask = ({
               padding: "12px",
               borderRadius: "8px",
               border: "1px solid #ccc",
+              outline: "none",
               fontSize: "16px",
               cursor: "pointer",
               backgroundColor: "#fff",
