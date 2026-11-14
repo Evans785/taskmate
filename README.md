@@ -1,8 +1,6 @@
-# React + Vite
+# Taskmate
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Taskmate is a task management web application that allows users to organize their activities, plan their work, and track the progress of their daily tasks.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Project Goal
+To help users manage their time more effectively and improve their productivity through a simple and intuitive interface.
